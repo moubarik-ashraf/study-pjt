@@ -1,0 +1,601 @@
+table STUDY
+	isHidden
+	lineageTag: 22f8cbde-3c59-40c1-af1a-59b3350ce9e6
+
+	column study_request_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 405aa860-95e1-4d61-83b4-ce95be551d64
+		summarizeBy: count
+		sourceColumn: study_request_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		isHidden
+		lineageTag: 37cbe4e7-3400-44ce-a45a-77ed4f56b4be
+		summarizeBy: none
+		sourceColumn: Title
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color Tag'
+		dataType: string
+		isHidden
+		lineageTag: d14d4b51-6e5f-400d-be78-f55fb09cf9b4
+		summarizeBy: none
+		sourceColumn: Color Tag
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compliance Asset Id'
+		dataType: string
+		isHidden
+		lineageTag: 6e17ff96-be58-4665-90c8-f8886cf2bc35
+		summarizeBy: none
+		sourceColumn: Compliance Asset Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_type
+		dataType: string
+		isHidden
+		lineageTag: ec557204-ec10-4650-9481-7cac60f9681c
+		summarizeBy: none
+		sourceColumn: study_type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_requestor
+		dataType: string
+		isHidden
+		lineageTag: 51528cfc-9f1f-4e47-be0e-55b1000930fe
+		summarizeBy: none
+		sourceColumn: study_requestor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_request
+		dataType: string
+		isHidden
+		lineageTag: 2635869a-6741-4685-9058-b97ec38762ca
+		summarizeBy: none
+		sourceColumn: study_request
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_orga
+		dataType: string
+		isHidden
+		lineageTag: 1be27c9b-42a8-47d5-a3b6-8e9c284f6fb8
+		summarizeBy: none
+		sourceColumn: study_orga
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_reason
+		dataType: string
+		isHidden
+		lineageTag: 5c0e9e2b-35be-464e-bc29-760a909dcda5
+		summarizeBy: none
+		sourceColumn: study_reason
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 3f53d54e-1fb2-4e40-93d3-9e2b7e889297
+		summarizeBy: none
+		sourceColumn: study_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_lien2
+		dataType: string
+		isHidden
+		lineageTag: af56e88e-5649-48b5-a602-b01b486352d5
+		summarizeBy: none
+		sourceColumn: study_lien2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_lien
+		dataType: string
+		isHidden
+		lineageTag: b0eb839f-39fa-46b1-bc23-9ab4cbed1513
+		summarizeBy: none
+		sourceColumn: study_lien
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approv1
+		dataType: string
+		isHidden
+		lineageTag: aa8be849-4749-497b-a4c5-f6f07e8f5bd1
+		summarizeBy: none
+		sourceColumn: study_approv1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approv1_ID
+		dataType: string
+		isHidden
+		lineageTag: 8fbc0781-e748-476c-9389-78edc4663c72
+		summarizeBy: none
+		sourceColumn: study_approv1_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approv1_comments
+		dataType: string
+		isHidden
+		lineageTag: 590c73fe-0380-4857-8a84-936f6a1fbc88
+		summarizeBy: none
+		sourceColumn: study_approv1_comments
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_date_approv1
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: afd453a0-0c5e-423c-bd5c-f6d0e2ec71d9
+		summarizeBy: none
+		sourceColumn: study_date_approv1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approval_pending
+		dataType: string
+		isHidden
+		lineageTag: 5b23fd78-6e9f-49a7-962c-1bfe3680b6db
+		summarizeBy: none
+		sourceColumn: study_approval_pending
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approvValid
+		dataType: string
+		isHidden
+		lineageTag: d23d8fcf-0fbe-476b-b9fe-28959ae11d0a
+		summarizeBy: none
+		sourceColumn: study_approvValid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_status_flow
+		dataType: string
+		isHidden
+		lineageTag: 5dba65ac-861f-48a5-aa1b-a3263982bbb8
+		summarizeBy: none
+		sourceColumn: study_status_flow
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approvator
+		dataType: string
+		isHidden
+		lineageTag: a92c8c6a-980a-43c7-9249-3b34809711e1
+		summarizeBy: none
+		sourceColumn: study_approvator
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_date_requested
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: f0b612a8-1323-45ed-bdde-3e5087c3d7c7
+		summarizeBy: none
+		sourceColumn: study_date_requested
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_tag_reviewer
+		dataType: string
+		isHidden
+		lineageTag: 66ee924e-6d35-4ec5-affc-363fbcb070c7
+		summarizeBy: none
+		sourceColumn: study_tag_reviewer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_flow_change
+		dataType: string
+		isHidden
+		lineageTag: 5d806f72-fd8b-41e8-9186-51a34cb982df
+		summarizeBy: none
+		sourceColumn: study_flow_change
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approv_change
+		dataType: string
+		isHidden
+		lineageTag: d9b0270a-b1c3-4bb7-83c0-0b2f97229d6a
+		summarizeBy: none
+		sourceColumn: study_approv_change
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_approv_change_date
+		dataType: string
+		isHidden
+		lineageTag: 733f6e91-061f-45d1-a797-ce6466fabd90
+		summarizeBy: none
+		sourceColumn: study_approv_change_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_old_data1
+		dataType: string
+		isHidden
+		lineageTag: 0f51a20e-accc-4b30-82af-dfd549112a05
+		summarizeBy: none
+		sourceColumn: study_old_data1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_new_data1
+		dataType: string
+		isHidden
+		lineageTag: 10f0efb3-da64-46a3-ba07-b5ad796af0f8
+		summarizeBy: none
+		sourceColumn: study_new_data1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_requestor1
+		dataType: string
+		isHidden
+		lineageTag: 35792d55-adbf-463e-a4f3-4c43bb15c11d
+		summarizeBy: none
+		sourceColumn: study_requestor1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_type_date_submi1
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: a6d1adf1-7050-427c-9e6a-90dba83f6d59
+		summarizeBy: none
+		sourceColumn: study_type_date_submi1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_type_date_submi2
+		dataType: string
+		isHidden
+		lineageTag: dda5f6e1-7965-4d91-b8df-5398373aa06c
+		summarizeBy: none
+		sourceColumn: study_type_date_submi2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_type_date_submi3
+		dataType: string
+		isHidden
+		lineageTag: 73b6488f-ca5f-4cfb-bcf5-ca72bc455c25
+		summarizeBy: none
+		sourceColumn: study_type_date_submi3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_applications
+		dataType: string
+		isHidden
+		lineageTag: 4ecf5928-50bf-4935-91f8-80081f8f1789
+		summarizeBy: none
+		sourceColumn: study_applications
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_priority
+		dataType: string
+		isHidden
+		lineageTag: 7f548f2f-dfd2-4d92-9872-dafb7003c200
+		summarizeBy: none
+		sourceColumn: study_priority
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_phase_PMD
+		dataType: string
+		isHidden
+		lineageTag: d494c2a5-0686-473f-aa18-dccb8e0d2a55
+		summarizeBy: none
+		sourceColumn: study_phase_PMD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_phase_veeva
+		dataType: string
+		isHidden
+		lineageTag: c84ba4c3-3775-458b-b276-ff6887df719a
+		summarizeBy: none
+		sourceColumn: study_phase_veeva
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_additionnal_information
+		dataType: string
+		isHidden
+		lineageTag: c0fc06ae-b1e0-4ad8-a9c7-85b1ffb909d5
+		summarizeBy: none
+		sourceColumn: study_additionnal_information
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_modification_reason
+		dataType: string
+		isHidden
+		lineageTag: 7a9d7693-420e-4f6a-976f-48236dcb7dcc
+		summarizeBy: none
+		sourceColumn: study_modification_reason
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_additionnal_branch_plant
+		dataType: string
+		isHidden
+		lineageTag: 39b1c283-2859-4a7a-a30f-ea5c0e60c58b
+		summarizeBy: none
+		sourceColumn: study_additionnal_branch_plant
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IRT
+		dataType: string
+		isHidden
+		lineageTag: 4f0fde1d-619f-49dc-9de1-c7f378d058e8
+		summarizeBy: none
+		sourceColumn: IRT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_trial_pool
+		dataType: string
+		isHidden
+		lineageTag: 8b872bf1-8b80-44d4-a6fe-30c035907c10
+		summarizeBy: none
+		sourceColumn: study_trial_pool
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_sponsor
+		dataType: string
+		isHidden
+		lineageTag: 90703d5e-719e-4da6-bbf7-c0dc4da7320b
+		summarizeBy: none
+		sourceColumn: study_sponsor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_program_therapeutic_area
+		dataType: string
+		isHidden
+		lineageTag: 2e66fb59-e1bd-4e56-a4cf-e55775172fc4
+		summarizeBy: none
+		sourceColumn: study_program_therapeutic_area
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_center
+		dataType: string
+		isHidden
+		lineageTag: a9039d57-9216-4a0c-bc52-7b1780eb5a85
+		summarizeBy: none
+		sourceColumn: study_center
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_code
+		dataType: string
+		isHidden
+		lineageTag: ec8aac4f-75ac-4305-b843-c58b711162e4
+		summarizeBy: none
+		sourceColumn: study_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column program_code
+		dataType: string
+		isHidden
+		lineageTag: af7e7480-4a8b-468b-ba1b-d46542209915
+		summarizeBy: none
+		sourceColumn: program_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_clinical_indication
+		dataType: string
+		isHidden
+		lineageTag: 05b5b108-2191-4c87-b4ff-0aebe09d7c06
+		summarizeBy: none
+		sourceColumn: study_clinical_indication
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_comment
+		dataType: string
+		isHidden
+		lineageTag: ebeafa36-4905-485b-890c-ad14739771cc
+		summarizeBy: none
+		sourceColumn: study_comment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_comment2
+		dataType: string
+		isHidden
+		lineageTag: e2389318-273b-4d12-93e2-1016d6f98dfc
+		summarizeBy: none
+		sourceColumn: study_comment2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column document
+		dataType: string
+		isHidden
+		lineageTag: 5f9d5f03-f90c-43f4-923e-07c26fdec139
+		summarizeBy: none
+		sourceColumn: document
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_initial_date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 1a78c58b-d26b-4c7d-a641-c1c92ab11824
+		summarizeBy: none
+		sourceColumn: study_initial_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_metier
+		dataType: string
+		isHidden
+		lineageTag: 3eac0332-188b-46c5-8568-6c2ca2680079
+		summarizeBy: none
+		sourceColumn: study_metier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_file
+		dataType: string
+		isHidden
+		lineageTag: 54565d2a-bf04-4d97-8e61-2c8c82317163
+		summarizeBy: none
+		sourceColumn: study_file
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition STUDY = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(
+				        File.Contents(Source),
+				        [CreateNavigationProperties = true]
+				    ),
+				    _STUDY = Source{[Schema = "", Item = "STUDY"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(_STUDY,{{"study_request_ID", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

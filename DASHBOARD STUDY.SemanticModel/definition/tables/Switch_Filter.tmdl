@@ -1,0 +1,26 @@
+table Switch_Filter
+	lineageTag: bd211f49-b0b2-428c-90d7-039cb9a51189
+
+	column Mode
+		lineageTag: f9faa14a-1e81-47d7-9752-23e6c9959761
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Switch_Filter = calculated
+		mode: import
+		source = ```
+				DATATABLE(
+				    "Mode", STRING,
+				    {
+				        {"Non"},
+				        {"Oui"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = be5f6986b32242618a6c45d1d0776ef0
+

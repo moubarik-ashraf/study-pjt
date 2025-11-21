@@ -1,0 +1,141 @@
+table Mésures
+	lineageTag: a6b50c2e-e934-41bf-b632-d1129999ea13
+
+	measure Nb_Demandes = COUNTROWS(Demandes)
+		formatString: 0
+		lineageTag: ce686370-acda-4641-98f5-438388dd8c1e
+
+	measure Nb_modifs = CALCULATE([Nb_Demandes], Demandes[type_demande] = "Modification  (STUDY or PROGRAM)")
+		formatString: 0
+		lineageTag: dd6b9ce5-7de5-46c8-8e34-e6e6299888e7
+
+	measure Nb_add_data = CALCULATE([Nb_Demandes], Demandes[type_demande] = "Add information (STUDY or PROGRAM)")
+		formatString: 0
+		lineageTag: f5ad9c76-932d-4b13-8058-e015ff00c65d
+
+	measure Date_Actualisation =
+			
+			"Data Refreshed on: " & FORMAT(NOW(), "MMMM DD, YYYY")
+		lineageTag: f765ed75-d4f1-412d-b782-efb82c329fbc
+
+	measure Demandes_Urgentes =
+			
+			VAR Resultat =
+				CALCULATE(
+					[Nb_Demandes],
+					Demandes[date_traitement_jours] = "NOT STANDARD (DATE SELECTED)"
+				)
+			RETURN
+			IF(
+				ISBLANK(Resultat),
+				0,
+				Resultat
+			)
+		formatString: 0
+		lineageTag: 7840e726-0770-449b-abff-13b3927c6bde
+
+	measure taux_urgence = DIVIDE([Demandes_Urgentes], [Nb_Demandes],BLANK())
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 5e7a0fd5-be88-4c4e-9e02-649575ce70c0
+
+	measure demandes_cloturées = ```
+			
+			VAR ClosedStatuses = {"COMPLETED", "CANCELED", "DISCONTINUED"}
+			RETURN
+			CALCULATE(
+			    [Nb_demandes],
+			    KEEPFILTERS(Demandes[status_demande] IN ClosedStatuses)
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1dc73401-1eba-4ffb-a3d2-dc233dc322d9
+
+	measure taux_complétion = DIVIDE([demandes_cloturées], [Nb_Demandes], BLANK())
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: a44633a9-cd23-4fd2-8cbd-ab864068801a
+
+	measure Demandes_SLA_Respecte = COUNTROWS(FILTER(Approbations, Approbations[date]<= RELATED(Demandes[Date_SLA_Effective]) && Approbations[type]="final"))
+		formatString: 0
+		lineageTag: b875565b-ea76-4264-8b4a-ea3398b6e8b0
+
+	measure demandes_approved = COUNTROWS(FILTER(Approbations, Approbations[type]="final"))
+		formatString: 0
+		lineageTag: 107422e4-bf35-4b0b-a7a7-1c47a8bc1e6d
+
+	measure taux_respect_sla = DIVIDE([Demandes_SLA_Respecte], [demandes_approved],BLANK())
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: d8fa5c31-1920-4a6f-876d-75efd092ffa7
+
+	measure Nb_actions = COUNTROWS(Approbations)
+		formatString: 0
+		lineageTag: 8f42cd5f-0e40-44c3-9e3b-8ecf3841c11a
+
+	measure FiltreActif =
+			
+			VAR ModeSelectionne = SELECTEDVALUE(Switch_Filter[Mode], "Non")
+			VAR st = SELECTEDVALUE(Demandes[status_demande])
+			RETURN
+			IF(
+			    ModeSelectionne = "Non",
+			    1,                                      -- ON : tout afficher
+			    IF(
+			        st IN {"COMPLETED","CANCELED"},
+			        0,                                  -- OFF : masquer COMPLETED et CANCELED
+			        1                                   -- OFF : afficher tous les autres statuts
+			    )
+			)
+		formatString: 0
+		lineageTag: 6b60bb17-4e92-4ff8-a3a8-890d85f23d33
+
+	measure color_date_sla = ```
+			
+			VAR _status   = SELECTEDVALUE(Demandes[status_demande])
+			VAR _dateSLA  = SELECTEDVALUE(Demandes[Date_SLA_Effective])
+			
+			-- Date "final" depuis Approbations (relation active via demande_id)
+			VAR _dateClotureFinal =
+			    CALCULATE(
+			        MAX(Approbations[Date]),
+			        FILTER(Approbations, Approbations[type] = "final")
+			    )
+			
+			VAR _isDone = _status IN {"COMPLETED","CANCELED","DISCONTINUED"}
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    -- Fait mais date finale inconnue => vert (0)
+			    _isDone && ISBLANK(_dateClotureFinal), 0,
+			    -- Fait & dans les délais
+			    _isDone && _dateClotureFinal <= _dateSLA, 0,
+			    -- Fait & hors délai
+			    _isDone && _dateClotureFinal > _dateSLA, 1,
+			    -- Non fait & délai dépassé
+			    NOT _isDone && TODAY() > _dateSLA, 2,
+			    -- Non fait & encore dans le temps
+			    NOT _isDone && TODAY() <= _dateSLA, 3,
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5daefb0f-7ae1-4aa9-b73c-a0f4c57de5fd
+
+	column Column
+		formatString: 0
+		lineageTag: 7391b483-1153-4eaf-9955-28af085deaa7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mésures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 06896a2eee044d34984a9aee67db4a53
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

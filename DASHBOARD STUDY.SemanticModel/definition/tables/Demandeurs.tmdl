@@ -1,0 +1,81 @@
+table Demandeurs
+	lineageTag: 331e12b6-ac57-4ccd-9dd2-db1c0dbd11b4
+
+	column salarie_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e926eec-9909-4f08-a227-b01d3abc9f99
+		summarizeBy: none
+		sourceColumn: salarie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_prenom
+		dataType: string
+		lineageTag: b25f8bc3-174d-4a20-b1a9-4c15779476b1
+		summarizeBy: none
+		sourceColumn: nom_prenom
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 31d5d6f9-9697-4008-819f-ce1d788bc8fd
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column metier
+		dataType: string
+		lineageTag: 4afec0b0-36f9-4192-9462-f189886b0eb1
+		summarizeBy: none
+		sourceColumn: metier
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsApprover
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87affd31-a465-450c-8d60-4a3903859572
+		summarizeBy: none
+		sourceColumn: IsApprover
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupe
+		dataType: string
+		lineageTag: e46c3eca-5fea-4711-983e-e2b51126aa1b
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'groupe Hiérarchie'
+		lineageTag: fc2a0928-bc8d-4358-a385-09a0b46e10d9
+
+		level groupe
+			lineageTag: e782baab-c5d5-4546-ad41-c58c7a6b3f0d
+			column: groupe
+
+		level metier
+			lineageTag: 61ac62e5-080a-40e2-ab1a-1c7506ba35e9
+			column: metier
+
+		level nom_prenom
+			lineageTag: 3527cc43-0e48-44a1-bf18-0481c6acf8cd
+			column: nom_prenom
+
+	partition Demandeurs = m
+		mode: import
+		queryGroup: 'Data model'
+		source =
+				let
+				    Source = Salaries
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,156 @@
+table Approbations
+	lineageTag: 4a7b1f31-c60f-4171-9469-402951d10e8f
+
+	column demande_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 57ed9afd-2aad-46d8-b7ca-fa4165b83259
+		summarizeBy: none
+		sourceColumn: demande_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 38ab914f-bc9e-4dee-bbba-f8d16b00a6db
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column type
+		dataType: string
+		lineageTag: cf36e50b-e9c3-423b-be32-8a1d3f56099b
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column approbateur_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c3f307f5-9ccc-4f6a-842b-18d64f77c11a
+		summarizeBy: none
+		sourceColumn: approbateur_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Approbations = m
+		mode: import
+		queryGroup: 'Data model'
+		source =
+				let
+				    Source = STUDY,
+				    #"Autres colonnes supprimées" =
+				        Table.SelectColumns(
+				            Source,
+				            {
+				                "study_request_ID",
+				                "study_approv1_ID",
+				                "study_date_approv1",
+				                "study_approval_pending",
+				                "study_flow_change",
+				                "study_approv_change",
+				                "study_approv_change_date",
+				                "study_status_flow"
+				            }
+				        ),
+				    #"Colonnes renommées" =
+				        Table.RenameColumns(
+				            #"Autres colonnes supprimées",
+				            {
+				                {"study_request_ID", "demande_id"},
+				                {"study_approv1_ID", "approbateur1_id"},
+				                {"study_date_approv1", "date_appro"},
+				                {"study_approval_pending", "equipe_appro1"},
+				                {"study_flow_change", "equipe_appro_change"},
+				                {"study_approv_change", "appro_change_id"},
+				                {"study_approv_change_date", "appro_change_date"}
+				            }
+				        ),
+				    #"Type modifié" =
+				        Table.TransformColumnTypes(
+				            #"Colonnes renommées",
+				            {{"appro_change_date", type date}, {"date_appro", type date}}
+				        ),
+				    // 1) garder les lignes avec un status non vide
+				    #"Lignes filtrées statut" =
+				        Table.SelectRows(
+				            #"Type modifié",
+				            each [study_status_flow] <> null and Text.Trim(Text.From([study_status_flow])) <> ""
+				        ),
+				    // 2) garder seulement les lignes ‘approbations’ selon ta règle précédente
+				    #"Lignes filtrées appro" =
+				        Table.SelectRows(
+				            #"Lignes filtrées statut",
+				            each
+				                let
+				                    equipe1    = try Text.Upper(Text.Trim(Text.From([equipe_appro1]))) otherwise "",
+				                    equipeCh   = try Text.Upper(Text.Trim(Text.From([equipe_appro_change]))) otherwise "",
+				                    appro1     = try Text.Trim(Text.From([approbateur1_id])) otherwise "",
+				                    approCh    = try Text.Trim(Text.From([appro_change_id])) otherwise "",
+				                    bothMDM    = (equipe1 = "MDM" and equipeCh = "MDM"),
+				                    hasAppro1  = (appro1 <> ""),
+				                    hasApproCh = (approCh <> "")
+				                in
+				                    (bothMDM and hasAppro1) or ((not bothMDM) and (hasAppro1 or hasApproCh))
+				        ),
+				
+				    // 3) Projection en lignes “approbations”
+				    //    - si approbateur1_id ≠ "" et appro_change_id = "" → 1 ligne (type = "final")
+				    //    - si approbateur1_id ≠ "" et appro_change_id ≠ "" → 2 lignes (intermediaire + final)
+				    //    - si approbateur1_id = "" et appro_change_id ≠ "" → 1 ligne (type = "intermediaire")
+				    #"Lignes approbations (listes)" =
+				        Table.AddColumn(
+				            #"Lignes filtrées appro",
+				            "appro_lines",
+				            each
+				                let
+				                    appro1     = try Text.Trim(Text.From([approbateur1_id])) otherwise "",
+				                    appro1Date = [date_appro],
+				                    approCh    = try Text.Trim(Text.From([appro_change_id])) otherwise "",
+				                    approChDate= [appro_change_date],
+				                    has1       = (appro1 <> ""),
+				                    hasCh      = (approCh <> "")
+				                in
+				                    if has1 and not hasCh then
+				                        { [demande_id=[demande_id], approbateur=appro1, date=appro1Date, type="final"] }
+				                    else if has1 and hasCh then
+				                        {
+				                          [demande_id=[demande_id], approbateur=approCh, date=approChDate, type="intermediaire"],
+				                          [demande_id=[demande_id], approbateur=appro1,  date=appro1Date,  type="final"]
+				                        }
+				                    else if (not has1) and hasCh then
+				                        { [demande_id=[demande_id], approbateur=approCh, date=approChDate, type="intermediaire"] }
+				                    else
+				                        {}
+				        ),
+				
+				    // 4) Éclater la liste en lignes + records en colonnes
+				    #"Listes développées" = Table.ExpandListColumn(#"Lignes approbations (listes)", "appro_lines"),
+				    #"appro_lines développé" = Table.ExpandRecordColumn(#"Listes développées", "appro_lines", {"approbateur", "date", "type"}, {"appro_lines.approbateur", "appro_lines.date", "appro_lines.type"}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"appro_lines développé",{{"appro_lines.approbateur", type text}, {"appro_lines.date", type text}, {"appro_lines.type", type text}}),
+				    #"Colonnes renommées1" = Table.RenameColumns(#"Type modifié1",{{"appro_lines.approbateur", "approbateur"}, {"appro_lines.date", "date"}, {"appro_lines.type", "type"}}),
+				    // 5) Garder uniquement les 4 colonnes finales et typer
+				    #"Colonnes finales" =
+				        Table.TransformColumnTypes(
+				            Table.SelectColumns(#"Colonnes renommées1", {"demande_id","approbateur","date","type"}),
+				            {{"demande_id", type text}, {"approbateur", type text}, {"date", type date}, {"type", type text}}
+				        ),
+				    #"Texte en minuscules" = Table.TransformColumns(#"Colonnes finales",{{"approbateur", Text.Lower, type text}}),
+				    #"Requêtes fusionnées" = Table.NestedJoin(#"Texte en minuscules", {"approbateur"}, Approbateurs, {"email"}, "Approbateurs", JoinKind.LeftOuter),
+				    #"Approbateurs développé" = Table.ExpandTableColumn(#"Requêtes fusionnées", "Approbateurs", {"salarie_id"}, {"Approbateurs.salarie_id"}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Approbateurs développé",{"approbateur"}),
+				    #"Colonnes permutées" = Table.ReorderColumns(#"Colonnes supprimées",{"demande_id", "Approbateurs.salarie_id", "date", "type"}),
+				    #"Colonnes renommées2" = Table.RenameColumns(#"Colonnes permutées",{{"Approbateurs.salarie_id", "approbateur_id"}}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Colonnes renommées2",{{"demande_id", Int64.Type}})
+				in
+				    #"Type modifié2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

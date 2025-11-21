@@ -1,0 +1,42 @@
+table metier
+	isHidden
+	lineageTag: b419c18b-4c3c-4505-b5be-66674ed9655e
+
+	column metier
+		dataType: string
+		isHidden
+		lineageTag: c6d6b7b6-4853-4f38-8d1e-808be055199f
+		summarizeBy: none
+		sourceColumn: metier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column codage
+		dataType: string
+		isHidden
+		lineageTag: 83b96114-cb50-4343-a6d0-f691d37225e7
+		summarizeBy: none
+		sourceColumn: codage
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition metier = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(File.Contents(Source), [CreateNavigationProperties=true]),
+				    _metier = Source{[Schema="",Item="metier"]}[Data],
+				    #"Colonnes supprimées" = Table.SelectColumns(_metier,{ "metier", "codage"})
+				in
+				    #"Colonnes supprimées"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

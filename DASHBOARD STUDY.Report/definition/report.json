@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Visualization_EoC_Sanofi892551276151072.json",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ic_home055373640029045657.png",
+          "path": "ic_home055373640029045657.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_info516546881190177.png",
+          "path": "ic_info516546881190177.png",
+          "type": "Image"
+        },
+        {
+          "name": "ic_filter20474978143977118.png",
+          "path": "ic_filter20474978143977118.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_symbol4158230275998407.png",
+          "path": "logo_symbol4158230275998407.png",
+          "type": "Image"
+        },
+        {
+          "name": "Group_10876139337161014936262.png",
+          "path": "Group_10876139337161014936262.png",
+          "type": "Image"
+        },
+        {
+          "name": "close0007605948596927092.png",
+          "path": "close0007605948596927092.png",
+          "type": "Image"
+        },
+        {
+          "name": "Visualization_EoC_Sanofi892551276151072.json",
+          "path": "Visualization_EoC_Sanofi892551276151072.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "analysis7141897186800531.png",
+          "path": "analysis7141897186800531.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

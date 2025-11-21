@@ -1,0 +1,84 @@
+table Approbateurs
+	lineageTag: 0270cc4d-d0e1-4827-839a-e47b56a42ac1
+
+	column salarie_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b5d4988-8ba3-470d-93b6-5dc3a60410df
+		summarizeBy: none
+		sourceColumn: salarie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_prenom
+		dataType: string
+		lineageTag: 7ffda618-09ab-40aa-b8aa-a3cc312b4bc9
+		summarizeBy: none
+		sourceColumn: nom_prenom
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 66999636-deb0-4738-860a-5c0892b25c2f
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column metier
+		dataType: string
+		lineageTag: a690f398-df47-4a6b-b4c8-81c4efd88876
+		summarizeBy: none
+		sourceColumn: metier
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsApprover
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6f5d2b92-aec8-4d8d-85e6-e95f53a031da
+		summarizeBy: none
+		sourceColumn: IsApprover
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupe
+		dataType: string
+		lineageTag: 04fb2922-ae2a-42b6-bb1b-fe772076a860
+		summarizeBy: none
+		sourceColumn: groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'groupe Hiérarchie'
+		lineageTag: 0b490bfd-ee93-40ad-84dc-90c2a062bca1
+
+		level groupe
+			lineageTag: 8a5bca8f-d182-4b39-9783-ccc4ebbcb734
+			column: groupe
+
+		level metier
+			lineageTag: e7acc7de-5682-4350-b654-f3e70e5e4dd4
+			column: metier
+
+		level nom_prenom
+			lineageTag: ba45552b-a555-44ae-8114-1a712c6864d5
+			column: nom_prenom
+
+	partition Approbateurs = m
+		mode: import
+		queryGroup: 'Data model'
+		source =
+				let
+				    Source = Salaries,
+				    #"Lignes filtrées" = Table.SelectRows(Source, each ([IsApprover] = true)),
+				    #"Texte en minuscules" = Table.TransformColumns(Table.TransformColumnTypes(#"Lignes filtrées", {{"salarie_id", type text}}, "fr-FR"),{{"salarie_id", Text.Lower, type text}}),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Texte en minuscules",{{"salarie_id", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

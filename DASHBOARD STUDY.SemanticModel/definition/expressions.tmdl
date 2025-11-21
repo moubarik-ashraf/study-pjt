@@ -1,0 +1,7 @@
+expression Source = "C:\Users\U1095594\OneDrive - Sanofi\Documents\Fichiers alternance\dossier base\STREAM_TEMP.accdb" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 08a23112-25da-4c02-b919-dcb85295abfc
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

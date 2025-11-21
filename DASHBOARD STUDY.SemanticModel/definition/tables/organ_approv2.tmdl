@@ -1,0 +1,64 @@
+table organ_approv2
+	isHidden
+	lineageTag: c5769677-b7db-4103-92b4-a48ff354f908
+
+	column email
+		dataType: string
+		isHidden
+		lineageTag: 1629b966-43c7-422a-91ed-cecb5c0a592c
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column metier
+		dataType: string
+		isHidden
+		lineageTag: 2b82a4f9-4b37-4f27-99db-2e23435c064b
+		summarizeBy: none
+		sourceColumn: metier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsApprover
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8ebc11c1-946a-4db3-94a2-29d5e7eafe6b
+		summarizeBy: none
+		sourceColumn: IsApprover
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition organ_approv2 = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(File.Contents(Source), [CreateNavigationProperties=true]),
+				    _organ_approv = Source{[Schema="",Item="organ_approv"]}[Data],
+				    #"Dernières lignes supprimées" = Table.RemoveLastN(_organ_approv,2),
+				    // Organ_approv
+				    OrganAppClean = Table.SelectColumns(#"Dernières lignes supprimées",{"mail_gqo_not_mpt", "SQO"}),
+				    OrganAppClean1 = Table.RenameColumns(OrganAppClean, {{"mail_gqo_not_mpt","email"}, {"SQO","metier"}}),
+				    OrganAppClean2 = Table.TransformColumns(
+				        OrganAppClean1,
+				        {{"email", each if _ = null then null else Text.Trim(Text.Lower(_)), type text}}
+				    ),
+				    OrganAppFinal = Table.AddColumn(OrganAppClean2, "IsApprover", each true),
+				    OrganAppFinal1 = Table.TransformColumnTypes(OrganAppFinal,{{"IsApprover", type logical}})
+				
+				in
+				    OrganAppFinal1
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

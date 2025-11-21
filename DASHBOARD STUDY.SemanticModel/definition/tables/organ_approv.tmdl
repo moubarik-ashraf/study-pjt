@@ -1,0 +1,64 @@
+table organ_approv
+	isHidden
+	lineageTag: 2af119a7-14f5-4a7e-8f47-ab94f8d0a25c
+
+	column email
+		dataType: string
+		isHidden
+		lineageTag: b4e82bd6-2623-4927-913b-5302b394b101
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column metier
+		dataType: string
+		isHidden
+		lineageTag: 2ef53939-ebb6-43b2-87c7-56045f19258e
+		summarizeBy: none
+		sourceColumn: metier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsApprover
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d99b79f6-af9d-4df9-b587-ec8d383718b8
+		summarizeBy: none
+		sourceColumn: IsApprover
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition organ_approv = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(File.Contents(Source), [CreateNavigationProperties=true]),
+				    _organ_approv = Source{[Schema="",Item="organ_approv"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(_organ_approv, each ([organ_approve] <> "")),
+				    // Organ_approv
+				    OrganAppClean = Table.SelectColumns(#"Filtered Rows", {"organ_approve","department"}),
+				    OrganAppClean1 = Table.RenameColumns(OrganAppClean, {{"organ_approve","email"}, {"department","metier"}}),
+				    OrganAppClean2 = Table.TransformColumns(
+				        OrganAppClean1,
+				        {{"email", each if _ = null then null else Text.Trim(Text.Lower(_)), type text}}
+				    ),
+				    OrganAppFinal = Table.AddColumn(OrganAppClean2, "IsApprover", each true),
+				    OrganAppFinal1 = Table.TransformColumnTypes(OrganAppFinal,{{"IsApprover", type logical}})
+				
+				in
+				    OrganAppFinal1
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

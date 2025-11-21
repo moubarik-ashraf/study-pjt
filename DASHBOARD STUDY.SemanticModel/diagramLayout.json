@@ -1,0 +1,176 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 636.05249600224579,
+        "y": 339.39560063360938
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 757.09429148663924,
+            "y": 1134.6847129455916
+          },
+          "nodeIndex": "Approbateurs",
+          "nodeLineageTag": "0270cc4d-d0e1-4827-839a-e47b56a42ac1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 880.45202920473321,
+            "y": 775.54892423591775
+          },
+          "nodeIndex": "Approbations",
+          "nodeLineageTag": "4a7b1f31-c60f-4171-9469-402951d10e8f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 282.5703847663404,
+            "y": 731.42490351507445
+          },
+          "nodeIndex": "Demandes",
+          "nodeLineageTag": "23fc2c88-20fc-4a3f-a254-eded4c9b5424",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 621.62030885859781,
+            "y": 509.6665385581606
+          },
+          "nodeIndex": "Demandeurs",
+          "nodeLineageTag": "331e12b6-ac57-4ccd-9dd2-db1c0dbd11b4",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1730.9281054735677,
+            "y": 1267.382909590006
+          },
+          "nodeIndex": "metier",
+          "nodeLineageTag": "b419c18b-4c3c-4505-b5be-66674ed9655e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2035.6324758256546,
+            "y": 1234.0456611531838
+          },
+          "nodeIndex": "organ_approv",
+          "nodeLineageTag": "2af119a7-14f5-4a7e-8f47-ab94f8d0a25c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1885.8616528207931,
+            "y": 1428.6544439662709
+          },
+          "nodeIndex": "organ_approv2",
+          "nodeLineageTag": "c5769677-b7db-4103-92b4-a48ff354f908",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1696.1331208808535,
+            "y": 916.75223142686241
+          },
+          "nodeIndex": "Salaries",
+          "nodeLineageTag": "d9cfea86-237e-4ca6-921b-6b827fbc906d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1960.8967685405562,
+            "y": 848.61187878954559
+          },
+          "nodeIndex": "STUDY",
+          "nodeLineageTag": "22f8cbde-3c59-40c1-af1a-59b3350ce9e6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 403.32640078508263,
+            "y": 1143.1813022961796
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "3da540bc-aa32-4e78-a30c-c1215402e6d7",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2037.0620910593143,
+            "y": 718.642029680811
+          },
+          "nodeIndex": "Mésures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2038.491706292974,
+            "y": 605.38279889010869
+          },
+          "nodeIndex": "Switch_Filter",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 79.553182037699827,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

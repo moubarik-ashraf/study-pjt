@@ -1,0 +1,87 @@
+table Date
+	lineageTag: 3da540bc-aa32-4e78-a30c-c1215402e6d7
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 6a120912-f6c8-4d5b-af16-9bed1ba9b77a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 70a92e23-e8c5-4435-be4a-25bf3c1f81c0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 1a8c6d58-3bd0-4123-9c4e-edf04ceb56b3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 44b822c9-d7a3-49d8-9686-b7df68588510
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: NumMois
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumMois
+		formatString: 0
+		lineageTag: 8ef25d33-2b31-472d-a948-8d952a428263
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NumMois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semaine
+		formatString: 0
+		lineageTag: f0538980-7205-4b7a-9166-6028076e811e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hiérarchie'
+		lineageTag: 4364e309-e752-45ad-9bef-1039b6e476ed
+
+		level Année
+			lineageTag: 8e0b4e04-28f0-4c3b-a64d-bae3585037f5
+			column: Année
+
+		level Trimestre
+			lineageTag: 763fb2f9-99a9-445b-b5df-efc74ff56e00
+			column: Trimestre
+
+		level Mois
+			lineageTag: 15945ea1-b8cb-4d5f-8268-0d14aea98f2f
+			column: Mois
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "Année", YEAR([Date]),
+				    "Trimestre",  FORMAT([Date],"\QQ"),
+				    "Mois", FORMAT([Date],"mmmm"),
+				    "NumMois", MONTH([Date]),
+				    "Semaine", WEEKNUM([Date])
+				    )
+
+	annotation PBI_Id = 1e60551d7ca1403d929108c5d9bfde5a
+

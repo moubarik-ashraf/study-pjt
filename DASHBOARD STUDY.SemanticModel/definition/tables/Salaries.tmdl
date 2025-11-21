@@ -1,0 +1,161 @@
+table Salaries
+	isHidden
+	lineageTag: d9cfea86-237e-4ca6-921b-6b827fbc906d
+
+	column salarie_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 396061c7-8a99-49e7-a262-59406af5719f
+		summarizeBy: sum
+		sourceColumn: salarie_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_prenom
+		dataType: string
+		isHidden
+		lineageTag: 837eaad7-388f-4330-b929-d5054dda6f38
+		summarizeBy: none
+		sourceColumn: nom_prenom
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		isHidden
+		lineageTag: be5a6924-835b-4cd6-9156-f54fd67e7674
+		summarizeBy: none
+		sourceColumn: email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column metier
+		dataType: string
+		isHidden
+		lineageTag: d0c7796a-9fe9-41eb-9a98-13ff1f619a99
+		summarizeBy: none
+		sourceColumn: metier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsApprover
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92ba70d2-8aa8-412d-82ab-e27e57dda436
+		summarizeBy: none
+		sourceColumn: IsApprover
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column groupe
+		dataType: string
+		isHidden
+		lineageTag: 719b6f13-2a16-42cb-b73e-8e17a2029db3
+		summarizeBy: none
+		sourceColumn: groupe
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Salaries = m
+		mode: import
+		source = ```
+				let
+				    // Charger depuis Access
+				    Source = Access.Database(
+				        File.Contents(Source), 
+				        [CreateNavigationProperties=true]
+				    ),
+				    Organ = Source{[Schema="",Item="organ"]}[Data],
+				
+				    // Nettoyage étape par étape
+				    OrganSelected = Table.SelectColumns(Organ, {"ID","organ_mail","organ_membership"}),
+				    OrganRenamed = Table.RenameColumns(OrganSelected, {{"organ_mail","email"}, {"organ_membership","metier"}}),
+				    OrganClean = Table.TransformColumns(
+				        OrganRenamed,
+				        {{"email", each if _ = null then null else Text.Trim(Text.Lower(_)), type text}}
+				    ),
+				    OrganFinal = Table.AddColumn(OrganClean, "IsApprover", each false),
+				    OrganFinal1 = Table.TransformColumnTypes(OrganFinal,{{"IsApprover", type logical}}),
+				
+				    // Union
+				    Union1 = Table.Combine({OrganFinal1, organ_approv, organ_approv2}),
+				
+				    // Agrégation : garder un enregistrement unique par email
+				    Group = Table.Group(Union1, {"email"}, {
+				        {"AnyIsApprover", each List.AnyTrue(List.Transform([IsApprover], each _)), type logical},
+				        {"MetierList", each List.RemoveNulls(List.Distinct([metier])), type list},
+				        {"Rows", each _, type table}
+				    }),
+				
+				    // Choix du métier : première valeur si elle existe
+				    PickMetier = Table.AddColumn(Group, "metier", each if List.Count([MetierList])>0 then [MetierList]{0} else null),
+				
+				    // Expand final
+				    FinalEmployees = Table.SelectColumns(Table.TransformColumns(PickMetier, {{"Rows", each null}}), {"email","AnyIsApprover","metier"}),
+				    FinalEmployees1 = Table.RenameColumns(FinalEmployees, {{"AnyIsApprover","IsApprover"}}),
+				
+				    // Création directe de la colonne nom_prenom
+				    AddNomPrenom = Table.AddColumn(
+				        FinalEmployees1,
+				        "nom_prenom",
+				        each
+				            if [email] <> null then
+				                let
+				                    base = Text.BeforeDelimiter([email], "@"),
+				                    propre = Text.Proper(Text.Replace(base, ".", " "))
+				                in
+				                    propre
+				            else
+				                null,
+				        type text
+				    ),
+				
+				    #"Index ajouté" = Table.AddIndexColumn(AddNomPrenom, "salarie_id", 1, 1, Int64.Type),
+				
+				    #"Colonnes permutées" = Table.ReorderColumns(#"Index ajouté",{"salarie_id", "nom_prenom", "email", "metier", "IsApprover"}),
+				
+				    #"Type modifié" = Table.TransformColumnTypes(#"Colonnes permutées",{{"nom_prenom", type text}, {"email", type text}, {"metier", type text}}),
+				
+				    #"Groupe ajouté" = Table.AddColumn(#"Type modifié", "groupe", 
+				        each 
+				            let
+				                currentMetier = [metier],
+				                result =
+				                    if Text.Contains(Text.Upper(currentMetier), "SQO") or Text.Contains(Text.Upper(currentMetier), "GQO") 
+				                    then "GQO" 
+				                    else 
+				                        let
+				                            matchedRow = Table.SelectRows(metier, each Text.Contains(currentMetier, [metier], Comparer.OrdinalIgnoreCase))
+				                        in
+				                            if Table.RowCount(matchedRow) > 0 
+				                            then matchedRow{0}[codage] 
+				                            else null
+				            in
+				                result
+				    ),
+				
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Groupe ajouté",{{"groupe", type text}})
+				in
+				    #"Type modifié1"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

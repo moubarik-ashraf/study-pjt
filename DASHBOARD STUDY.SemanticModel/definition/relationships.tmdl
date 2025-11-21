@@ -1,0 +1,21 @@
+relationship f35cb581-d075-0b12-1438-f951c28d0cd3
+	fromColumn: Approbations.demande_id
+	toColumn: Demandes.demande_id
+
+relationship f784fb34-6e12-31fc-70f3-4039f2410636
+	fromColumn: Demandes.demandeur_id
+	toColumn: Demandeurs.salarie_id
+
+relationship b1d4233d-3ba0-df78-1cb7-127e51e39ff0
+	fromColumn: Approbations.approbateur_id
+	toColumn: Approbateurs.salarie_id
+
+relationship e23f800a-3d11-0a1b-4ce6-03faf6f3ac9b
+	fromColumn: Demandes.date_creation
+	toColumn: Date.Date
+
+relationship dfa0f889-8868-40dc-c775-6f2b66c6a211
+	isActive: false
+	fromColumn: Approbations.date
+	toColumn: Date.Date
+

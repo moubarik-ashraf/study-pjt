@@ -1,0 +1,189 @@
+table Demandes
+	lineageTag: 23fc2c88-20fc-4a3f-a254-eded4c9b5424
+
+	column demande_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 56ec5b86-7c9e-40b2-a379-dd77d3b1326b
+		summarizeBy: none
+		sourceColumn: demande_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_etude
+		dataType: string
+		lineageTag: 4039d5a7-5854-48c6-8fd0-2bc93263d0de
+		summarizeBy: none
+		sourceColumn: type_etude
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_etude
+		dataType: string
+		lineageTag: e22bf535-6c16-461c-9b95-cdc0863d6ef1
+		summarizeBy: none
+		sourceColumn: code_etude
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_demande
+		dataType: string
+		lineageTag: 6a90e35a-0569-46f0-a9e0-5a57ec1d23d1
+		summarizeBy: none
+		sourceColumn: type_demande
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_program
+		dataType: string
+		lineageTag: 9e1ad513-73f4-4b5b-9b0c-8e2644cb0cba
+		summarizeBy: none
+		sourceColumn: code_program
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_creation
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d7e3557d-2a02-4504-a5d3-a35d8b3bd89c
+		summarizeBy: none
+		sourceColumn: date_creation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_traitement_standard
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ba858152-7fc1-4025-a950-4ebbf0f9c6c2
+		summarizeBy: none
+		sourceColumn: date_traitement_standard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_traitement_jours
+		dataType: string
+		lineageTag: 00741664-9b03-4284-af28-c90c542d68f2
+		summarizeBy: none
+		sourceColumn: date_traitement_jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_traitement_demandée
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 11eb9af3-25d7-4e79-a161-2312a4e4745f
+		summarizeBy: none
+		sourceColumn: date_traitement_demandée
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column raison_changement
+		dataType: string
+		lineageTag: 49dc98e6-6097-4f6d-8eb8-11caac6485ba
+		summarizeBy: none
+		sourceColumn: raison_changement
+
+		annotation SummarizationSetBy = Automatic
+
+	column app_etude
+		dataType: string
+		lineageTag: 7b09ac95-0765-402a-86ba-c9a0eeb3c2b8
+		summarizeBy: none
+		sourceColumn: app_etude
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_demande
+		dataType: string
+		lineageTag: 2d15b0cd-24d4-447a-9441-de12469fa066
+		summarizeBy: none
+		sourceColumn: status_demande
+
+		annotation SummarizationSetBy = Automatic
+
+	column demandeur_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ba89ab2d-8296-4baa-9e63-a355cf2e983d
+		summarizeBy: none
+		sourceColumn: demandeur_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_SLA_Effective
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c26e6ac2-599e-4d9e-8cec-dae821d55a16
+		summarizeBy: none
+		sourceColumn: Date_SLA_Effective
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Demandes = m
+		mode: import
+		queryGroup: 'Data model'
+		source = ```
+				let
+				    Source = STUDY,
+				
+				    #"Colonnes sélectionnées" = Table.SelectColumns(
+				        Source,
+				        {
+				            "study_request_ID",
+				            "study_type",
+				            "study_code",
+				            "study_request",
+				            "program_code",
+				            "study_date",
+				            "study_initial_date",
+				            "study_priority",
+				            "study_date_requested",
+				            "study_reason",
+				            "study_applications",
+				            "study_status_flow",
+				            "study_requestor"
+				        }
+				    ),
+				    #"Colonnes renommées" = Table.RenameColumns(
+				        #"Colonnes sélectionnées",
+				        {
+				            {"study_request_ID", "demande_id"},
+				            {"study_type", "type_etude"},
+				            {"study_code", "code_etude"},
+				            {"study_request", "type_demande"},
+				            {"program_code", "code_program"},
+				            {"study_date", "date_creation"},
+				            {"study_initial_date", "date_traitement_standard"},
+				            {"study_priority", "date_traitement_jours"},
+				            {"study_date_requested", "date_traitement_demandée"},
+				            {"study_reason", "raison_changement"},
+				            {"study_applications", "app_etude"},
+				            {"study_status_flow", "status_demande"}
+				        }
+				    ),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Colonnes renommées",{{"date_creation", type date}, {"date_traitement_standard", type date}, {"date_traitement_demandée", type date}}),
+				    #"Lignes filtrées" = Table.SelectRows(#"Type modifié", each ([status_demande] <> "")),
+				    #"Texte en minuscules" = Table.TransformColumns(#"Lignes filtrées",{{"study_requestor", Text.Lower, type text}}),
+				    #"Requêtes fusionnées" = Table.NestedJoin(#"Texte en minuscules", {"study_requestor"}, Demandeurs, {"email"}, "Demandeurs", JoinKind.LeftOuter),
+				    #"Demandeurs développé" = Table.ExpandTableColumn(#"Requêtes fusionnées", "Demandeurs", {"salarie_id"}, {"Demandeurs.salarie_id"}),
+				    #"Colonnes renommées1" = Table.RenameColumns(#"Demandeurs développé",{{"Demandeurs.salarie_id", "demandeur_id"}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Colonnes renommées1",{"study_requestor"}),
+				    #"added_DATE_SLA"= Table.AddColumn(#"Colonnes supprimées", "Date_SLA_Effective", each if [date_traitement_demandée] <> null then 
+				    [date_traitement_demandée] else [date_traitement_standard]),
+				    #"Type modifié1" = Table.TransformColumnTypes(added_DATE_SLA,{{"Date_SLA_Effective", type date}})
+				in
+				    #"Type modifié1"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
